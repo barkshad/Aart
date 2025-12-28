@@ -61,7 +61,7 @@ const AdminProductForm: React.FC<AdminProductFormProps> = ({ product, onClose })
       <div className="bg-white rounded-lg shadow-xl p-8 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-6">
             <h2 className="text-2xl font-bold">{product ? 'Edit Product' : 'Add New Product'}</h2>
-            <button onClick={onClose} className="text-gray-500 hover:text-gray-800">&times;</button>
+            <button onClick={onClose} aria-label="Close" className="text-gray-500 hover:text-gray-800">&times;</button>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
