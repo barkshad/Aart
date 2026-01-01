@@ -13,7 +13,7 @@ interface ProductState {
   deleteProduct: (id: number) => Promise<void>;
 }
 
-export const useProductStore = create<ProductState>((set, get) => ({
+export const useProductStore = create<ProductState>((set) => ({
   products: [],
   isLoading: false,
   error: null,
