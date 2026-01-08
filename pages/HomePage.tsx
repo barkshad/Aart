@@ -48,7 +48,7 @@ const HomePage: React.FC = () => {
             transition={{ duration: 1, delay: 0.8 }}
             className="absolute bottom-10"
         >
-             <Link to="/shop">
+             <Link to="/shop" className="group">
                 <Button size="lg">Explore Collection</Button>
             </Link>
         </motion.div>
@@ -75,7 +75,7 @@ const HomePage: React.FC = () => {
                 ))}
           </div>
             <div className="mt-16 text-center">
-                <Link to="/shop">
+                <Link to="/shop" className="group">
                     <Button variant="secondary" size="lg">View All Products</Button>
                 </Link>
             </div>
