@@ -1,0 +1,8 @@
+# Palette's Journal - CRITICAL LEARNINGS ONLY
+
+This journal is for capturing critical UX and accessibility learnings that are specific to this application.
+
+Format:
+`## YYYY-MM-DD - [Title]
+**Learning:** [UX/a11y insight]
+**Action:** [How to apply next time]`
