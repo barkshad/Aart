@@ -9,6 +9,7 @@ const SECRET_KEY = 'AARTADMIN';
 const AdminPage: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [key, setKey] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const storedAuth = sessionStorage.getItem('aart-admin-auth');
@@ -18,12 +19,19 @@ const AdminPage: React.FC = () => {
   }, []);
 
   const handleLogin = () => {
-    if (key === SECRET_KEY) {
-      sessionStorage.setItem('aart-admin-auth', 'true');
-      setIsAuthenticated(true);
-    } else {
-      alert('Incorrect secret key');
-    }
+    setIsSubmitting(true);
+    setTimeout(() => {
+      try {
+        if (key === SECRET_KEY) {
+          sessionStorage.setItem('aart-admin-auth', 'true');
+          setIsAuthenticated(true);
+        } else {
+          alert('Incorrect secret key');
+        }
+      } finally {
+        setIsSubmitting(false);
+      }
+    }, 750);
   };
   
   const handleLogout = () => {
@@ -51,8 +59,11 @@ const AdminPage: React.FC = () => {
               onChange={(e) => setKey(e.target.value)}
               placeholder="Secret Key"
               className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:ring-2 focus:ring-brand-accent focus:border-brand-accent transition"
+              disabled={isSubmitting}
             />
-            <Button onClick={handleLogin} size="lg">Unlock</Button>
+            <Button onClick={handleLogin} size="lg" disabled={isSubmitting}>
+              {isSubmitting ? 'Unlocking...' : 'Unlock'}
+            </Button>
           </div>
         </div>
       </div>
