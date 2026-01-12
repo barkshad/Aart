@@ -22,6 +22,7 @@ const emptyProduct: Omit<Product, 'id'> = {
 const AdminProductForm: React.FC<AdminProductFormProps> = ({ product, onClose }) => {
   const { addProduct, updateProduct } = useProductStore();
   const [formData, setFormData] = useState(emptyProduct);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (product) {
@@ -42,17 +43,20 @@ const AdminProductForm: React.FC<AdminProductFormProps> = ({ product, onClose })
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
     try {
-        if (product) {
-            await updateProduct(product.id, formData);
-            toast.success('Product updated successfully!');
-        } else {
-            await addProduct(formData);
-            toast.success('Product added successfully!');
-        }
-        onClose();
+      if (product) {
+        await updateProduct(product.id, formData);
+        toast.success('Product updated successfully!');
+      } else {
+        await addProduct(formData);
+        toast.success('Product added successfully!');
+      }
+      onClose();
     } catch (error) {
-        toast.error('An error occurred.');
+      toast.error('An error occurred.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -96,7 +100,9 @@ const AdminProductForm: React.FC<AdminProductFormProps> = ({ product, onClose })
           </div>
           <div className="flex justify-end space-x-4 pt-4">
             <Button type="button" variant="secondary" onClick={onClose}>Cancel</Button>
-            <Button type="submit">{product ? 'Update Product' : 'Add Product'}</Button>
+            <Button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Saving...' : (product ? 'Update Product' : 'Add Product')}
+            </Button>
           </div>
         </form>
       </div>
