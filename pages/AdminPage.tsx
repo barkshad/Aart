@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import AdminDashboard from './AdminDashboard';
 import Button from '../components/ui/Button';
 import PageTransition from '../components/layout/PageTransition';
@@ -22,7 +23,7 @@ const AdminPage: React.FC = () => {
       sessionStorage.setItem('aart-admin-auth', 'true');
       setIsAuthenticated(true);
     } else {
-      alert('Incorrect secret key');
+      toast.error('Incorrect secret key');
     }
   };
   
