@@ -50,7 +50,7 @@ const AdminPage: React.FC = () => {
               value={key}
               onChange={(e) => setKey(e.target.value)}
               placeholder="Secret Key"
-              className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:ring-2 focus:ring-brand-accent focus:border-brand-accent transition"
+              className="w-full px-4 py-2 border border-gray-300 rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:border-brand-accent transition"
             />
             <Button onClick={handleLogin} size="lg">Unlock</Button>
           </div>
