@@ -1,4 +1,5 @@
 
+import toast from 'react-hot-toast';
 import React, { useState, useEffect } from 'react';
 import AdminDashboard from './AdminDashboard';
 import Button from '../components/ui/Button';
@@ -22,7 +23,7 @@ const AdminPage: React.FC = () => {
       sessionStorage.setItem('aart-admin-auth', 'true');
       setIsAuthenticated(true);
     } else {
-      alert('Incorrect secret key');
+      toast.error('Incorrect secret key');
     }
   };
   
