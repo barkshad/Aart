@@ -22,6 +22,7 @@ const emptyProduct: Omit<Product, 'id'> = {
 const AdminProductForm: React.FC<AdminProductFormProps> = ({ product, onClose }) => {
   const { addProduct, updateProduct } = useProductStore();
   const [formData, setFormData] = useState(emptyProduct);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     if (product) {
@@ -42,6 +43,7 @@ const AdminProductForm: React.FC<AdminProductFormProps> = ({ product, onClose })
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitting(true);
     try {
         if (product) {
             await updateProduct(product.id, formData);
@@ -53,6 +55,8 @@ const AdminProductForm: React.FC<AdminProductFormProps> = ({ product, onClose })
         onClose();
     } catch (error) {
         toast.error('An error occurred.');
+    } finally {
+        setIsSubmitting(false);
     }
   };
 
@@ -65,21 +69,21 @@ const AdminProductForm: React.FC<AdminProductFormProps> = ({ product, onClose })
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700">Name</label>
-            <input type="text" name="name" value={formData.name} onChange={handleChange} required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"/>
+            <label htmlFor="name" className="block text-sm font-medium text-gray-700">Name</label>
+            <input id="name" type="text" name="name" value={formData.name} onChange={handleChange} required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"/>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700">Description</label>
-            <textarea name="description" value={formData.description} onChange={handleChange} required rows={4} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"/>
+            <label htmlFor="description" className="block text-sm font-medium text-gray-700">Description</label>
+            <textarea id="description" name="description" value={formData.description} onChange={handleChange} required rows={4} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"/>
           </div>
           <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Price</label>
-                <input type="number" name="price" value={formData.price} onChange={handleChange} required min="0" step="0.01" className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"/>
+                <label htmlFor="price" className="block text-sm font-medium text-gray-700">Price</label>
+                <input id="price" type="number" name="price" value={formData.price} onChange={handleChange} required min="0" step="0.01" className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"/>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Category</label>
-                <select name="category" value={formData.category} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
+                <label htmlFor="category" className="block text-sm font-medium text-gray-700">Category</label>
+                <select id="category" name="category" value={formData.category} onChange={handleChange} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
                     <option value="Men">Men</option>
                     <option value="Women">Women</option>
                     <option value="Unisex">Unisex</option>
@@ -87,16 +91,18 @@ const AdminProductForm: React.FC<AdminProductFormProps> = ({ product, onClose })
               </div>
           </div>
            <div>
-            <label className="block text-sm font-medium text-gray-700">Image URL</label>
-            <input type="text" name="imageUrl" value={formData.imageUrl} onChange={handleChange} required placeholder="https://picsum.photos/seed/aartX/800/1000" className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"/>
+            <label htmlFor="imageUrl" className="block text-sm font-medium text-gray-700">Image URL</label>
+            <input id="imageUrl" type="text" name="imageUrl" value={formData.imageUrl} onChange={handleChange} required placeholder="https://picsum.photos/seed/aartX/800/1000" className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"/>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700">Sizes (comma-separated)</label>
-            <input type="text" name="sizes" value={formData.sizes.join(', ')} onChange={handleSizeChange} required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"/>
+            <label htmlFor="sizes" className="block text-sm font-medium text-gray-700">Sizes (comma-separated)</label>
+            <input id="sizes" type="text" name="sizes" value={formData.sizes.join(', ')} onChange={handleSizeChange} required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"/>
           </div>
           <div className="flex justify-end space-x-4 pt-4">
-            <Button type="button" variant="secondary" onClick={onClose}>Cancel</Button>
-            <Button type="submit">{product ? 'Update Product' : 'Add Product'}</Button>
+            <Button type="button" variant="secondary" onClick={onClose} disabled={isSubmitting}>Cancel</Button>
+            <Button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? 'Saving...' : (product ? 'Update Product' : 'Add Product')}
+            </Button>
           </div>
         </form>
       </div>
