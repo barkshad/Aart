@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
 import { useProductStore } from '../store/productStore';
 import Button from '../components/ui/Button';
 import PageTransition from '../components/layout/PageTransition';
@@ -14,6 +15,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
   const { products, isLoading, fetchProducts, deleteProduct } = useProductStore();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
 
   useEffect(() => {
     fetchProducts();
@@ -30,10 +32,37 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     setIsFormOpen(true);
   };
 
-  const handleDelete = async (id: number) => {
-    if (window.confirm('Are you sure you want to delete this product?')) {
-      await deleteProduct(id);
-    }
+  const handleDelete = (id: number) => {
+    toast(
+      (t) => (
+        <div className="flex flex-col items-start gap-4">
+          <p className="text-sm font-medium">Are you sure you want to delete this product?</p>
+          <div className="flex gap-2">
+            <Button
+              onClick={() => {
+                toast.dismiss(t.id);
+                setDeletingId(id);
+                toast.promise(deleteProduct(id), {
+                  loading: 'Deleting...',
+                  success: 'Product deleted!',
+                  error: 'Failed to delete.',
+                }).finally(() => setDeletingId(null));
+              }}
+              variant="danger"
+              size="sm"
+            >
+              Delete
+            </Button>
+            <Button onClick={() => toast.dismiss(t.id)} variant="secondary" size="sm">
+              Cancel
+            </Button>
+          </div>
+        </div>
+      ),
+      {
+        duration: 10000,
+      }
+    );
   };
 
   return (
@@ -80,7 +109,14 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${product.price.toFixed(2)}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                         <Button onClick={() => handleEdit(product)} size="sm" variant="secondary" className="mr-2">Edit</Button>
-                        <Button onClick={() => handleDelete(product.id)} size="sm" variant="danger">Delete</Button>
+                        <Button
+                          onClick={() => handleDelete(product.id)}
+                          size="sm"
+                          variant="danger"
+                          disabled={deletingId === product.id}
+                        >
+                          {deletingId === product.id ? 'Deleting...' : 'Delete'}
+                        </Button>
                       </td>
                     </tr>
                   ))
