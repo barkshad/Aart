@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
 import { useProductStore } from '../store/productStore';
 import Button from '../components/ui/Button';
 import PageTransition from '../components/layout/PageTransition';
@@ -30,10 +31,34 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     setIsFormOpen(true);
   };
 
-  const handleDelete = async (id: number) => {
-    if (window.confirm('Are you sure you want to delete this product?')) {
-      await deleteProduct(id);
-    }
+  const handleDelete = (id: number) => {
+    toast((t) => (
+      <div className="bg-white shadow-lg rounded-lg p-4 max-w-sm w-full">
+        <p className="text-center font-semibold text-gray-800">Are you sure you want to delete this product?</p>
+        <div className="flex justify-center mt-4">
+          <Button
+            variant="danger"
+            onClick={async () => {
+              toast.dismiss(t.id);
+              try {
+                await deleteProduct(id);
+                toast.success('Product deleted successfully!');
+              } catch (error) {
+                toast.error('Failed to delete product.');
+              }
+            }}
+            className="mr-2"
+          >
+            Confirm
+          </Button>
+          <Button variant="secondary" onClick={() => toast.dismiss(t.id)}>
+            Cancel
+          </Button>
+        </div>
+      </div>
+    ), {
+      duration: Infinity,
+    });
   };
 
   return (
