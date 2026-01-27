@@ -77,6 +77,7 @@ const CartPage: React.FC = () => {
                             <div className="absolute top-0 right-0">
                               <button
                                 type="button"
+                                aria-label="Remove item"
                                 className="-m-2 inline-flex p-2 text-gray-400 hover:text-gray-500"
                                 onClick={() => removeItem(product.id, product.selectedSize)}
                               >
