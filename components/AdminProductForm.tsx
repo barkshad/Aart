@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Product, Category } from '../types';
+import { Product } from '../types';
 import { useProductStore } from '../store/productStore';
 import Button from './ui/Button';
 import toast from 'react-hot-toast';
