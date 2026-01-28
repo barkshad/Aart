@@ -8,6 +8,12 @@ import PageTransition from '../components/layout/PageTransition';
 const CartPage: React.FC = () => {
   const { items, removeItem, updateQuantity, totalPrice, totalItems } = useCartStore();
 
+  const handleRemoveItem = (productId: number, size: string) => {
+    if (window.confirm('Are you sure you want to remove this item from your cart?')) {
+      removeItem(productId, size);
+    }
+  };
+
   return (
     <PageTransition>
       <div className="bg-white">
@@ -78,7 +84,7 @@ const CartPage: React.FC = () => {
                               <button
                                 type="button"
                                 className="-m-2 inline-flex p-2 text-gray-400 hover:text-gray-500"
-                                onClick={() => removeItem(product.id, product.selectedSize)}
+                                onClick={() => handleRemoveItem(product.id, product.selectedSize)}
                               >
                                 <span className="sr-only">Remove</span>
                                 <svg className="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
