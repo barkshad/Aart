@@ -5,6 +5,7 @@ import Button from '../components/ui/Button';
 import PageTransition from '../components/layout/PageTransition';
 import AdminProductForm from '../components/AdminProductForm';
 import { Product } from '../types';
+import toast from 'react-hot-toast';
 
 interface AdminDashboardProps {
   onLogout: () => void;
@@ -30,10 +31,47 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
     setIsFormOpen(true);
   };
 
-  const handleDelete = async (id: number) => {
-    if (window.confirm('Are you sure you want to delete this product?')) {
-      await deleteProduct(id);
-    }
+  const handleDelete = (id: number) => {
+    toast((t) => (
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-confirm-label"
+        className="flex flex-col gap-3"
+      >
+        <p id="delete-confirm-label" className="text-sm font-medium text-gray-900">
+          Are you sure you want to delete this product?
+        </p>
+        <div className="flex justify-end gap-2">
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => toast.dismiss(t.id)}
+            autoFocus
+          >
+            Cancel
+          </Button>
+          <Button
+            size="sm"
+            variant="danger"
+            onClick={async () => {
+              toast.dismiss(t.id);
+              try {
+                await deleteProduct(id);
+                toast.success('Product deleted successfully');
+              } catch (error) {
+                toast.error('Failed to delete product');
+              }
+            }}
+          >
+            Delete
+          </Button>
+        </div>
+      </div>
+    ), {
+      duration: Infinity,
+      position: 'top-center',
+    });
   };
 
   return (
