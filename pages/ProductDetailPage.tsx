@@ -111,7 +111,7 @@ const ProductDetailPage: React.FC = () => {
                     <legend className="sr-only">Choose a size</legend>
                     <div className="flex items-center space-x-3">
                       {product.sizes.map((size) => (
-                        <label key={size} className={`relative border rounded-md p-4 flex items-center justify-center text-sm font-medium uppercase cursor-pointer focus:outline-none 
+                        <label key={size} className={`relative border rounded-md p-4 flex items-center justify-center text-sm font-medium uppercase cursor-pointer transition-all duration-200 focus-within:ring-2 focus-within:ring-brand-dark focus-within:ring-offset-2
                           ${selectedSize === size ? 'bg-brand-dark text-white border-brand-dark' : 'bg-white text-gray-900 border-gray-200 hover:bg-gray-50'}`}>
                           <input type="radio" name="size-choice" value={size} className="sr-only" onChange={() => setSelectedSize(size)} checked={selectedSize === size}/>
                           <span>{size}</span>
